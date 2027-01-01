@@ -26,7 +26,17 @@ public abstract class AbstractPagingService {
 		} else {
 			paging.setAllCount(commonPara.getAllCount());
 		}
-		Paging.setTotalLimit(Paging.PER_PAGE, Paging.PAGE_LIMIT, DEFAULT_PAGING_LIMIT_TOTAL);
+
+		int row = Paging.PAGE_LIMIT;
+		// If commonPara.getPageRow() is default row over, 
+		if ( row < commonPara.getRowPage()) {
+			row = commonPara.getRowPage();
+		} else {
+			row = Paging.PAGE_LIMIT;			
+		}
+		paging.setRowPage(row);
+
+		Paging.setTotalLimit(paging.getRowPage(), Paging.PAGE_LIMIT, DEFAULT_PAGING_LIMIT_TOTAL);
 		Paging.linkPaging(paging, commonPara.getNowPage());
 
 		return paging;
